@@ -2,4 +2,10 @@
 -cp cli
 -m Main
 
+# -L scli
+-L sdecl
+
 --neko run.n
+
+--next
+--cmd neko run.n

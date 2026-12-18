@@ -1,0 +1,47 @@
+Project("New Project") {
+    icon: "path/icon.png"
+
+    sources: ["src/**"]
+    shaders: ["shaders/**"]
+
+    libs: [
+        "lib1", 
+        "lib2=1.0.0"
+    ]
+
+    flags: [
+        "SOME_DEFINE=1", 
+        "SOME_STUFF"
+    ]
+
+    targetOptions: {
+        android: {
+            pack: "com.example.app"
+            versionCode: 1
+            versionName: "1.0"
+            screenOrientation: "portrait"
+            permissions: ["permission.VIBRATE"]
+            installLocation: "internalOnly"
+            metadata: []
+            disableStickyImmersiveMode: true
+            globalBuildGradlePath: "data/android/build.gradle"
+            buildGradlePath: "data/android/app/build.gradle"
+            proguardRulesPath: "data/android/app/proguard-rules.pro"
+            customFilesPath: "data/android/files"
+        }
+
+        ios: {
+            bundle: "com.example.${PRODUCT_NAME}"
+            organizationName: "Your Awesome Organization"
+            developmentTeam: "XXXXXXXXXX"
+            version: "1.0"
+            build: "1"
+        }
+    }
+
+    SubProject("path/to/project1") { } // simple subproject
+
+    SubProject("path/to/project2") {
+        icon: "path/to/new/icon" // icon override
+    }
+}

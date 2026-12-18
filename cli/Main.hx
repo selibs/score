@@ -1,7 +1,13 @@
 package;
 
+import s.decl.Node;
+
 class Main {
 	public static function main() {
-        trace("Hello, World!");
+        var cwd = Sys.getCwd();
+        var decl = Node.parseFile("project.decl");
+        trace(Sys.args());
+        trace(Sys.getCwd());
+        trace(decl);
     }
 }
